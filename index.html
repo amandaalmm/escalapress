@@ -1,445 +1,357 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Escala Multi-Cultos 📅</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala Press Power 📅</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Press Power">
+    
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-primario: #4A60FF;
+            --fundo-tela: #F4F7FC;
+            --fundo-cartao: #FFFFFF;
+            --texto-escuro: #2D3142;
+            --texto-claro: #9095A0;
+            --vermelho-apagar: #FF5C5C;
+            --verde-sucesso: #20C997;
+        }
 
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Bem-Vindos">
-  <link rel="icon" href="apple-touch-icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { color: #2D3142; font-family: 'Inter', sans-serif; background-color: #F4F7FC; padding: 20px 15px; max-width: 600px; margin: 0 auto; }
-    h2 { text-align: center; font-size: 20px; font-weight: 600; padding-top: 1rem; margin-bottom: 4px; }
-    .subtitulo { text-align: center; font-size: 12px; color: #9095A0; margin-bottom: 16px; }
-    .cartao { background: #FFFFFF; padding: 16px 18px; border-radius: 16px; border: 0.5px solid #E5E7EB; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.04); }
-    select.sel-culto { width: 100%; padding: 12px; border: 2px solid #4A60FF; border-radius: 12px; font-size: 15px; font-weight: 600; color: #4A60FF; margin-bottom: 14px; background: #f0f3ff; }
-    .grupo { margin-bottom: 14px; }
-    .grupo:last-child { margin-bottom: 0; }
-    .grupo-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 0.5px solid #E5E7EB; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .grupo-header span { font-size: 12px; font-weight: 600; }
-    .grupo-header .info { font-size: 10px; color: #9095A0; margin-left: auto; }
-    .slots { display: flex; flex-wrap: wrap; gap: 8px; }
-    .slot { flex: 1 1 44%; min-width: 120px; display: flex; flex-direction: column; gap: 3px; }
-    .slot label { font-size: 10px; color: #9095A0; font-weight: 600; }
-    .slot select { padding: 8px 10px; border: 1px solid #ccc; border-left-width: 3px; border-radius: 10px; background: #fff; font-size: 13px; font-weight: 600; color: #2D3142; }
-    .divider { height: 0.5px; background: #E5E7EB; margin: 14px 0; }
-  
-    .badge { font-size: 10px; background: #f0f3ff; border: 0.5px solid #4A60FF; border-radius: 20px; padding: 2px 8px; color: #4A60FF; margin-left: 6px; font-weight: 600; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--fundo-tela); color: var(--texto-escuro); margin: 0; padding: 20px 15px; max-width: 500px; margin-left: auto; margin-right: auto; }
+        h2 { text-align: center; font-size: 24px; font-weight: 700; margin-bottom: 25px; }
+        h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; color: var(--texto-escuro); margin-top: 0; display: flex; align-items: center; }
 
-    /* --- SALÃO HEADER --- */
-    .salao-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .salao-header h3 { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-    .btn-dist   { background: #E2E8FF; color: #4A60FF; border: none; border-radius: 10px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .btn-limpar { background: transparent; color: #9095A0; border: 1px solid #E5E7EB; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 5px; }
-    .btn-gerar  { background: #4A60FF; color: #fff; border: none; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 600; width: 100%; margin-top: 10px; cursor: pointer; box-shadow: 0 6px 15px rgba(74,96,255,0.3); }
+        .cartao { background: var(--fundo-cartao); padding: 20px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.04); }
 
-    /* Rodapé do dropdown com botão distribuir */
-    .dist-footer {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #E5E7EB;
-    }
-    .btn-dist-panel {
-      width: 100%;
-      padding: 12px;
-      background: #4A60FF;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(74,96,255,0.35);
-      transition: opacity 0.15s;
-    }
-    .btn-dist-panel:active { opacity: 0.85; }
+        .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .coluna-equipe h4 { margin: 0 0 10px 0; font-size: 12px; color: var(--texto-claro); text-transform: uppercase; letter-spacing: 0.5px;}
+        
+        /* Estilos das Tags (Chips) */
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip { padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; user-select: none; border: 1px solid #E5E7EB; background: #F4F7FC; color: #9095A0; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+        .chip.on { background: var(--azul-primario); color: #fff; border-color: var(--azul-primario); }
+        .chip-del { font-size: 10px; font-weight: bold; background: rgba(0,0,0,0.05); border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .chip.on .chip-del { background: rgba(255,255,255,0.2); }
+        .chip-del:hover { background: var(--vermelho-apagar); color: white; }
 
-    /* --- CHIPS SELECIONADOS (linha de tags acima do dropdown) --- */
-    .chips-selecionados { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; min-height: 0; }
-    .chip-sel {
-      display: flex; align-items: center; gap: 5px;
-      padding: 4px 10px 4px 12px;
-      border-radius: 20px; font-size: 12px; font-weight: 600;
-      background: #4A60FF; color: #fff; border: none; cursor: default;
-    }
-    .chip-sel .rem { cursor: pointer; font-size: 15px; line-height: 1; opacity: 0.75; margin-left: 2px; }
-    .chip-sel .rem:hover { opacity: 1; }
+        .badge { font-size: 10px; background: #f0f3ff; border: 1px solid var(--azul-primario); border-radius: 20px; padding: 3px 8px; color: var(--azul-primario); margin-left: 8px; font-weight: 600; }
 
-    /* --- DROPDOWN RETRÁTIL --- */
-    .dropdown-wrap { position: relative; margin-bottom: 10px; }
-    .dropdown-trigger {
-      width: 100%; padding: 10px 14px;
-      border: 1.5px dashed #C7D0FF;
-      border-radius: 12px;
-      background: #f8f9ff;
-      color: #4A60FF; font-size: 13px; font-weight: 600;
-      cursor: pointer; user-select: none;
-      display: flex; align-items: center; justify-content: space-between;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .dropdown-trigger:active { background: #eef0ff; }
-    .dropdown-arrow { font-size: 11px; transition: transform 0.2s; }
-    .dropdown-trigger.aberto .dropdown-arrow { transform: rotate(180deg); }
+        button { border: none; border-radius: 12px; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn-primario { background-color: var(--azul-primario); color: white; padding: 16px; font-size: 16px; width: 100%; margin-top: 10px; box-shadow: 0 6px 15px rgba(74, 96, 255, 0.3); }
+        .btn-secundario { background-color: #E2E8FF; color: var(--azul-primario); padding: 14px; font-size: 15px; width: 100%; margin-bottom: 15px; }
+        .btn-add { background-color: var(--verde-sucesso); color: white; padding: 0 15px; font-size: 18px; }
 
-    .dropdown-painel {
-      display: none;
-      border: 1px solid #E5E7EB;
-      border-radius: 12px;
-      background: #fff;
-      padding: 12px;
-      margin-top: 6px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    }
-    .dropdown-painel.aberto { display: block; }
+        .add-pessoa-container { display: flex; gap: 8px; margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee; }
+        .add-pessoa-container input, .add-pessoa-container select { padding: 12px; border: 1px solid #ccc; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 14px; background: #fff; }
+        .add-pessoa-container input { flex: 2; }
+        .add-pessoa-container select { flex: 1; }
 
-    .secao-label { font-size: 10px; font-weight: 600; color: #9095A0; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px; margin-top: 10px; }
-    .secao-label:first-child { margin-top: 0; }
+        .linha-posicoes { display: flex; gap: 15px; margin-bottom: 12px; }
+        .posicao { flex: 1; display: flex; flex-direction: column; }
+        .posicao label { font-size: 12px; color: var(--texto-claro); margin-bottom: 5px; font-weight: 600;}
+        .posicao select { padding: 12px; border: 1px solid #aaa; border-radius: 10px; background-color: #fff; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; color: var(--texto-escuro); }
 
-    .chips-lista { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
-    .chip-nome {
-      padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;
-      cursor: pointer; user-select: none; transition: all 0.15s;
-      border: 1px solid #E5E7EB; background: #F4F7FC; color: #9095A0;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .chip-nome:active { transform: scale(0.95); }
-    .chip-nome.on  { background: #4A60FF; color: #fff; border-color: #4A60FF; }
-    .chip-nome.ind { opacity: 0.3; pointer-events: none; text-decoration: line-through; }
-
-    .area-resultado { text-align: center; display: none; }
-    .area-resultado img { max-width: 100%; border-radius: 12px; margin-top: 10px; }
-    canvas { display: none; }
-  </style>
+        img { max-width: 100%; border-radius: 12px; margin-top: 15px; display: block; margin-left: auto; margin-right: auto; }
+    </style>
 </head>
 <body>
 
-  <h2>Escala Multi-Cultos</h2>
-  <p class="subtitulo">Ministério Bem-Vindos — Mananciais Vila Valqueire</p>
+    <h2>Escala Press Power 📅</h2>
 
-  <select id="seletorCulto" class="sel-culto" onchange="mudarCulto()"></select>
+    <div class="cartao">
+        <h3>1. Disponíveis <span id="badgeSelecionados" class="badge">0 selecionados</span></h3>
+        <p style="font-size: 12px; color: var(--texto-claro); margin-bottom: 15px;">Toque nos nomes para ativar de azul quem está presente.</p>
+        
+        <div class="duas-colunas">
+            <div class="coluna-equipe">
+                <h4>Equipe Feminina</h4>
+                <div id="listaMulheres" class="chips"></div>
+            </div>
+            <div class="coluna-equipe">
+                <h4>Equipe Masculina</h4>
+                <div id="listaHomens" class="chips"></div>
+            </div>
+        </div>
 
-  <div class="cartao" id="cardFuncoes"></div>
-
-  <div class="cartao">
-    <div class="salao-header">
-      <h3>Bem-Vindo Salão <span id="badgeSalao" class="badge">0 presentes</span></h3>
-      <button class="btn-limpar" onclick="limparSalao()">Limpar tudo</button>
+        <div class="add-pessoa-container">
+            <input type="text" id="novoNome" placeholder="Novo nome...">
+            <select id="novoGenero">
+                <option value="F">M</option>
+                <option value="M">H</option>
+            </select>
+            <button class="btn-add" onclick="adicionarPessoa()">+</button>
+        </div>
     </div>
 
-    <!-- Chips dos selecionados -->
-    <div id="chipsSelecionados" class="chips-selecionados"></div>
-
-    <!-- Dropdown retrátil -->
-    <div class="dropdown-wrap">
-      <div class="dropdown-trigger" id="dropTrigger" onclick="toggleDropdown()">
-        <span>👥 Selecionar presentes</span>
-        <span class="dropdown-arrow">▼</span>
-      </div>
-      <div class="dropdown-painel" id="dropPainel">
-        <div id="chipsSalaoLista" class="chips-lista"></div>
-        <!-- Botão distribuir no rodapé do painel -->
-        <div class="dist-footer">
-          <button class="btn-dist-panel" onclick="distribuirEFechar()">
-            ✨ Distribuir nas zonas
-          </button>
-        </div>
-      </div>
+    <div class="cartao">
+        <h3>2. Organizar Posições</h3>
+        <button class="btn-secundario" onclick="distribuirAutomaticamente()">✨ Distribuir</button>
+        <div id="formulario"></div>
+        <button class="btn-primario" onclick="gerarImagem()">Gerar escala</button>
     </div>
 
-    <div class="divider"></div>
-    <div id="formSalao" class="slots"></div>
-    <button class="btn-gerar" onclick="gerarImagem()">Gerar imagem pronta</button>
-  </div>
-
-  <canvas id="meuCanvas"></canvas>
-  <div class="cartao area-resultado" id="areaResultado">
-    <p style="font-size:12px;color:#9095A0;margin-bottom:8px;">Pressione e segure para salvar no celular.</p>
-    <img id="imagemFinal" src="" alt="Escala gerada">
-  </div>
-
-<script>
-  const LISTA_ASSESSORIA = ["Andressa Lipovetsky","Juliana Souza","Larissa Araújo","Luciana Galvão","Patricia Madeira"];
-
-  const LISTA_LIDER = ["Amaury Silva","Bruno Herminio","João Do Carmo","Leonardo Silva","Leonardo Renzetti","Marcus Nascimento","Matheus Marques","Nilton Silva","Pablo Souza","Romario","Sérgio Rodrigues","Taylor Lipovetsky","Vinicius Araujo"];
-
-  const LISTA_RECEPCAO = ["Amaury Silva","Andressa Lipovetsky","Bernardo Barros","Carolina Dias","Edite Mendes","Flávia Hermínio","Gabriel Azevedo","Gabriel Elias","Gabriella Marques","Guilherme Coelho","Janaina Heringer","Jaqueline do Carmo","Júlio Costa","Larissa Araújo","Leonardo Renzetti","Lohanya Pomponet","Maria Luiza Cury","Matheus Marques","Pablo Souza","Patricia Madeira","Raíssa Mathera","Talyta Renzetti","Tamires Andrade","Thayná Caetano","Victor Pomponet","Vinicius Araujo"];
-
-  const LISTA_APOIO = ["Alvanice Cabral","Amaury Silva","Ana Célia Firmino","Ana Lucia Barbosa","Ana Lúcia Pimentel","Andressa Lipovetsky","Bernardo Barros","Bruno Herminio","Carolina Carvalho","Carolina Dias","Fábio Leal","Flávia Hermínio","Flávia Tavares","Gabriel Azevedo","Gabriel Elias","Gabriele Costa","Guilherme Coelho","Ihully Aguiar","Janaina Heringer","Jaqueline do Carmo","João Do Carmo","João Vitor Ferreira Randolfo","Juliana Souza","Júlio Costa","Laura Martins","Leonardo Renzetti","Leonardo Silva","Lohanya Pomponet","Luciana Galvão","Marcus Nascimento","Maria Luiza Cury","Matheus Marques","Márcio Rodrigues","Nilton Silva","Pablo Souza","Patricia Madeira","Priscila Vieira","Raíssa Mathera","Sandro","Sérgio Rodrigues","Talyta Renzetti","Tamires Andrade","Taylor Lipovetsky","Thayná Caetano","Victor Pomponet","Vinicius Araujo","Yuri Oliveira"];
-
-  const LISTA_SALAO = ["Alvanice Cabral","Amaury Silva","Ana Célia Firmino","Ana Lucia Barbosa","Ana Lúcia Pimentel","Andressa Lipovetsky","Bernardo Barros","Bruno Herminio","Carolina Carvalho","Carolina Dias","Edite Mendes","Fábio Leal","Flávia Hermínio","Flávia Tavares","Gabriel Azevedo","Gabriel Elias","Gabriel Lima","Gabriele Costa","Gabriella Marques","Guilherme Coelho","Helenice Araujo","Ihully Aguiar","Janaina Heringer","Jaqueline do Carmo","João Do Carmo","João Vitor Ferreira Randolfo","Juliana Souza","Júlio Costa","Larissa Araújo","Laura Gonzaga","Leonardo Renzetti","Leonardo Silva","Lohanya Pomponet","Luciana Galvão","Marco Costa","Marcus Nascimento","Maria Luiza Cury","Matheus Marques","Márcio Rodrigues","Nilton Silva","Pablo Souza","Patricia Madeira","Priscila Vieira","Raíssa Mathera","Sandro","Sérgio Rodrigues","Talyta Renzetti","Tamires Andrade","Tatiane Amaral","Taylor Lipovetsky","Thayná Caetano","Victor Pomponet","Vinicius Araujo","Yuri Oliveira"];
-
-  // Para distribuição no salão, detecta gênero pelo nome (heurística simples por terminação)
-  // Mantemos lista única — distribuição alterna posições sem separação M/F
-  let presSalao = {};
-  LISTA_SALAO.forEach(n => presSalao[n] = false);
-
-  const FUNCOES = [
-    { id:'assessoria', label:'Assessoria',           cor:'#22c55e', slots:1, grupo: LISTA_ASSESSORIA },
-    { id:'lider',      label:'Líder da Escala',      cor:'#3b82f6', slots:1, grupo: LISTA_LIDER },
-    { id:'intendente', label:'Recepção Intendente',  cor:'#ef4444', slots:2, grupo: LISTA_RECEPCAO },
-    { id:'quiririm',   label:'Recepção Quiririm',    cor:'#f97316', slots:2, grupo: LISTA_RECEPCAO },
-    { id:'apoio',      label:'Apoio Bem-Vindo',      cor:'#06b6d4', slots:4, grupo: LISTA_APOIO },
-  ];
-
-  const CULTOS = [
-    { value:'domingo1', label:'Domingo 1º Culto (18 Zonas)', salaoCount:9, imagem:'domingo1.jpg',
-      zonas:{ assessoria:'Assessoria', lider:'Zona 18', intendente:['Zona 13','Zona 14'], quiririm:['Zona 15','Zona 17'], apoio:['Zona 10','Zona 11','Zona 12','Zona 16'], salao:Array.from({length:9},(_,i)=>`Zona ${i+1}`) }},
-    { value:'domingo2', label:'Domingo 2º Culto (14 Zonas)', salaoCount:5, imagem:'domingo2.jpg',
-      zonas:{ assessoria:'Assessoria', lider:'Zona 14', intendente:['Zona 9','Zona 10'], quiririm:['Zona 11','Zona 13'], apoio:['Zona 6','Zona 7','Zona 8','Zona 12'], salao:Array.from({length:5},(_,i)=>`Zona ${i+1}`) }},
-    { value:'quarta', label:'Culto de Quarta (12 Zonas)', salaoCount:3, imagem:'quarta.jpg',
-      zonas:{ assessoria:'Assessoria', lider:'Zona 12', intendente:['Zona 7','Zona 8'], quiririm:['Zona 9','Zona 11'], apoio:['Zona 4','Zona 5','Zona 6','Zona 10'], salao:Array.from({length:3},(_,i)=>`Zona ${i+1}`) }},
-  ];
-
-  const COORDS = {
-    domingo1: { 
-      assessoria: {px:0.754, py:0.263}, 
-      lider: {px:0.770, py:0.831}, 
-      intendente: [{px:0.202, py:0.707}, {px:0.770, py:0.707}], 
-      quiririm: [{px:0.200, py:0.767}, {px:0.199, py:0.832}], 
-      apoio: [{px:0.770, py:0.576}, {px:0.201, py:0.642}, {px:0.770, py:0.638}, {px:0.772, py:0.768}], 
-      salao: [{px:0.199, py:0.324}, {px:0.770, py:0.322}, {px:0.202, py:0.387}, {px:0.770, py:0.387}, {px:0.202, py:0.451}, {px:0.771, py:0.450}, {px:0.200, py:0.514}, {px:0.773, py:0.512}, {px:0.201, py:0.575}] 
-    },
-    domingo2: { 
-      assessoria: {px:0.761, py:0.262}, 
-      lider: {px:0.772, py:0.716}, 
-      intendente: [{px:0.197, py:0.593}, {px:0.770, py:0.590}], 
-      quiririm: [{px:0.195, py:0.656}, {px:0.195, py:0.721}], 
-      apoio: [{px:0.776, py:0.462}, {px:0.195, py:0.528}, {px:0.772, py:0.530}, {px:0.770, py:0.657}], 
-      salao: [{px:0.195, py:0.341}, {px:0.773, py:0.338}, {px:0.195, py:0.403}, {px:0.774, py:0.406}, {px:0.198, py:0.463}] 
-    },
-    quarta: { 
-      assessoria: {px:0.762, py:0.263}, 
-      lider: {px:0.768, py:0.735},  
-      intendente: [{px:0.199, py:0.610}, {px:0.769, py:0.609}],   
-      quiririm: [{px:0.202, py:0.673}, {px:0.198, py:0.735}],  
-      apoio: [{px:0.769, py:0.482}, {px:0.199, py:0.543}, {px:0.770, py:0.544}, {px:0.770, py:0.672}],  
-      salao: [{px:0.202, py:0.419}, {px:0.773, py:0.416}, {px:0.200, py:0.479}] 
-    },
-  };
-
-  const selCulto = document.getElementById('seletorCulto');
-  CULTOS.forEach(c => selCulto.innerHTML += `<option value="${c.value}">${c.label}</option>`);
-
-  function getCulto(){ return CULTOS.find(c=>c.value===selCulto.value); }
-  function optsHtml(lista){ return `<option value="">— selecionar —</option>`+lista.map(n=>`<option value="${n}">${n}</option>`).join(''); }
-  function getZonaLabel(f,i,culto){ const z=culto.zonas[f.id]; return Array.isArray(z)?z[i]:z; }
-
-  function buildFuncoes(){
-    const culto = getCulto();
-    let html='';
-    FUNCOES.forEach((f,fi) => {
-      const zonaStr = Array.isArray(culto.zonas[f.id]) ? culto.zonas[f.id].join(', ') : culto.zonas[f.id];
-      html+=`<div class="grupo">
-        <div class="grupo-header">
-          <div class="dot" style="background:${f.cor}"></div>
-          <span>${f.label}</span>
-          <span class="info">${zonaStr}</span>
-        </div>
-        <div class="slots">`;
-      for(let i=0;i<f.slots;i++){
-        html+=`<div class="slot">
-          <label>${getZonaLabel(f,i,culto)}</label>
-          <select id="func_${f.id}_${i}" style="border-left-color:${f.cor}">${optsHtml(f.grupo)}</select>
-        </div>`;
-      }
-      html+=`</div></div>`;
-      if(fi < FUNCOES.length-1) html+=`<div class="divider"></div>`;
-    });
-    document.getElementById('cardFuncoes').innerHTML=html;
-  }
-
-  function buildChips(){
-    const usados = jaUsados();
-    const c = document.getElementById('chipsSalaoLista'); c.innerHTML='';
-    [...LISTA_SALAO].sort().forEach(n => {
-      const on  = presSalao[n];
-      const ind = usados.has(n);
-      c.innerHTML += `<div class="chip-nome${on?' on':''}${ind?' ind':''}" onclick="toggleChip('${n}')">${n}</div>`;
-    });
-    renderChipsSelecionados();
-    atualizarBadge();
-  }
-
-  function renderChipsSelecionados(){
-    const sel = document.getElementById('chipsSelecionados');
-    const nomesSel = LISTA_SALAO.filter(n=>presSalao[n]).sort();
-    if(nomesSel.length === 0){ sel.innerHTML=''; return; }
-    sel.innerHTML = nomesSel.map(n =>
-      `<div class="chip-sel">${n}<span class="rem" onclick="desmarcar('${n}')">×</span></div>`
-    ).join('');
-  }
-
-  function desmarcar(nome){
-    presSalao[nome] = false;
-    buildChips();
-    buildSalaoSlots(true);
-  }
-
-  function toggleDropdown(){
-    const trigger = document.getElementById('dropTrigger');
-    const painel  = document.getElementById('dropPainel');
-    trigger.classList.toggle('aberto');
-    painel.classList.toggle('aberto');
-  }
-
-  function toggleChip(nome){
-    presSalao[nome] = !presSalao[nome];
-    buildChips();
-    buildSalaoSlots(true);
-  }
-
-  function atualizarBadge(){
-    const total = LISTA_SALAO.filter(n=>presSalao[n]).length;
-    document.getElementById('badgeSalao').textContent = `${total} presentes`;
-  }
-
-  function buildSalaoSlots(manterValores){
-    const culto = getCulto();
-    const disp = LISTA_SALAO.filter(n=>presSalao[n]).sort();
-    const opts = `<option value="">— selecionar —</option>`+disp.map(n=>`<option value="${n}">${n}</option>`).join('');
-
-    const vals = [];
-    if(manterValores){
-      for(let i=0;i<culto.salaoCount;i++){
-        const el=document.getElementById(`salao_${i}`); vals.push(el?el.value:'');
-      }
-    }
-
-    let html='';
-    for(let i=0;i<culto.salaoCount;i++){
-      html+=`<div class="slot">
-        <label>${culto.zonas.salao[i]}</label>
-        <select id="salao_${i}" style="border-left-color:#888;border-left-width:3px">${opts}</select>
-      </div>`;
-    }
-    document.getElementById('formSalao').innerHTML=html;
-
-    if(manterValores){
-      vals.forEach((v,i)=>{ const el=document.getElementById(`salao_${i}`); if(el&&v) el.value=v; });
-    }
-  }
-
-  function mudarCulto(){
-    buildFuncoes();
-    buildChips();
-    buildSalaoSlots(false);
-  }
-
-  function jaUsados(){
-    const s=new Set();
-    FUNCOES.forEach(f=>{ for(let i=0;i<f.slots;i++){ const v=document.getElementById(`func_${f.id}_${i}`)?.value; if(v) s.add(v); }});
-    return s;
-  }
-
-  function embaralhar(l){ let c=[...l]; for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];} return c; }
-
-  function limparSalao() {
-    const culto = getCulto();
-    for(let i=0; i<culto.salaoCount; i++) document.getElementById(`salao_${i}`).value='';
-    LISTA_SALAO.forEach(n=>presSalao[n]=false);
-    buildChips();
-    document.getElementById('dropTrigger').classList.remove('aberto');
-    document.getElementById('dropPainel').classList.remove('aberto');
-  }
-
-  function distribuirEFechar(){
-    distribuirSalao();
-    // Fecha o painel depois de distribuir para revelar os slots preenchidos
-    document.getElementById('dropTrigger').classList.remove('aberto');
-    document.getElementById('dropPainel').classList.remove('aberto');
-  }
-
-  function distribuirSalao(){
-    const culto=getCulto();
-    const usados=jaUsados();
-    for(let i=0; i<culto.salaoCount; i++){
-      const val = document.getElementById(`salao_${i}`).value;
-      if(val) usados.add(val);
-    }
-    const disponiveis = embaralhar(LISTA_SALAO.filter(n=>presSalao[n]&&!usados.has(n)));
-    let p=0, vazias=0;
-    for(let i=0; i<culto.salaoCount; i++){
-      const sel = document.getElementById(`salao_${i}`);
-      if(!sel.value){ if(p<disponiveis.length) sel.value=disponiveis[p++]; else vazias++; }
-    }
-    if(vazias>0) alert(`Aviso: ${vazias} vaga(s) ficaram vazias — marque mais pessoas como presentes no salão.`);
-  }
-
-  function mudarCulto(){
-    LISTA_SALAO.forEach(n=>presSalao[n]=false);
-    buildFuncoes();
-    buildChips();
-    buildSalaoSlots(false);
-    document.getElementById('dropTrigger').classList.remove('aberto');
-    document.getElementById('dropPainel').classList.remove('aberto');
-  }
-
-  function gerarImagem(){
-    const culto=getCulto(); const coords=COORDS[culto.value];
-    const canvas=document.getElementById('meuCanvas'); const ctx=canvas.getContext('2d');
-    const img=new Image(); img.src=culto.imagem;
+    <canvas id="meuCanvas" style="display:none;"></canvas>
     
-    img.onload=function(){
-      canvas.width=img.width; canvas.height=img.height;
-      ctx.drawImage(img,0,0);
-      const W=canvas.width, H=canvas.height;
-      
-      ctx.font=`600 ${W*0.021}px Inter,Arial,sans-serif`;
-      
-      function escrever(nome, coord){
-        if(!nome||!coord) return;
-        
-        const x = W * coord.px; 
-        const y = H * coord.py;
-        const bw = W * 0.17; 
-        const bh = H * 0.033;
-        
-        ctx.fillStyle='rgba(255, 255, 255, 0.95)';
-        ctx.beginPath();
-        // A MÁGICA DO ALINHAMENTO: A caixa nasce no "x" exato e cresce para a direita
-        ctx.roundRect ? ctx.roundRect(x, y - (bh/2), bw, bh, 8) : ctx.rect(x, y - (bh/2), bw, bh);
-        ctx.fill(); 
-        
-        ctx.strokeStyle='rgba(74, 96, 255, 0.3)';
-        ctx.lineWidth=1.5;
-        ctx.stroke();
-        
-        ctx.fillStyle='#2D3142'; 
-        ctx.textAlign='left'; 
-        ctx.textBaseline='middle';
-        // O nome é escrito com uma pequena margem (6) logo após a borda da caixa
-        ctx.fillText(nome, x + 6, y);
-      }
-      
-      FUNCOES.forEach(f => { 
-        for(let i=0; i<f.slots; i++){ 
-          const nome = document.getElementById(`func_${f.id}_${i}`)?.value; 
-          const c = coords[f.id]; 
-          escrever(nome, Array.isArray(c) ? c[i] : c); 
+    <div class="cartao" style="text-align: center; display: none;" id="areaResultado">
+        <h3>Pronto!</h3>
+        <p style="font-size: 12px; color: var(--texto-claro);">Pressione e segure a imagem para Salvar no celular</p>
+        <img id="imagemFinal" src="" alt="A imagem aparecerá aqui">
+    </div>
+
+    <script>
+        const mulheresPadrao = ["Roberta", "Claudia", "Kathy", "Ketelyn", "Amanda", "Tamires", "Thayná", "Juliana G", "Lydia", "Raíssa", "Ludimila", "Renata", "Juliana N", "Ana", "Susana"];
+        const homensPadrao = ["Gabriel", "Bruno", "Bernardo", "Mateus"]; 
+
+        let mulheres = JSON.parse(localStorage.getItem('listaMulheres')) || mulheresPadrao;
+        let homens = JSON.parse(localStorage.getItem('listaHomens')) || homensPadrao;
+
+        // Controle de Presença (Todo mundo começa falso/desmarcado)
+        let presM = {}, presH = {};
+        mulheres.forEach(n => presM[n] = false);
+        homens.forEach(n => presH[n] = false);
+
+        const posicoes = [
+            { id: 'pos1', label: 'Esq 1', px: 0.25, py: 0.27 },
+            { id: 'pos2', label: 'Dir 1', px: 0.75, py: 0.27 },
+            { id: 'pos3', label: 'Esq 2', px: 0.25, py: 0.44 },
+            { id: 'pos4', label: 'Dir 2', px: 0.75, py: 0.44 },
+            { id: 'pos5', label: 'Esq 3', px: 0.25, py: 0.65 },
+            { id: 'pos6', label: 'Dir 3', px: 0.75, py: 0.65 },
+            { id: 'pos7', label: 'Esq 4', px: 0.25, py: 0.87 },
+            { id: 'pos8', label: 'Dir 4', px: 0.75, py: 0.87 }
+        ];
+
+        function salvarMemoriaEquipe() {
+            localStorage.setItem('listaMulheres', JSON.stringify(mulheres));
+            localStorage.setItem('listaHomens', JSON.stringify(homens));
+            atualizarTela();
         }
-      });
-      
-      for(let i=0; i<culto.salaoCount; i++) {
-          escrever(document.getElementById(`salao_${i}`)?.value, coords.salao[i]);
-      }
-      
-      document.getElementById('imagemFinal').src = canvas.toDataURL('image/jpeg',0.9);
-      const area = document.getElementById('areaResultado'); 
-      area.style.display='block'; 
-      area.scrollIntoView({behavior:'smooth'});
-    };
-    
-    img.onerror = () => alert(`Arquivo de imagem '${culto.imagem}' não encontrado. Lembre-se de colocar a foto na pasta!`);
-  }
 
-  mudarCulto();
-</script>
+        function adicionarPessoa() {
+            const nomeInput = document.getElementById('novoNome');
+            const genero = document.getElementById('novoGenero').value;
+            const nome = nomeInput.value.trim();
+            if (nome === "") return;
+            
+            if (genero === 'F') { 
+                if(!mulheres.includes(nome)) mulheres.push(nome); 
+                presM[nome] = false; 
+            } else { 
+                if(!homens.includes(nome)) homens.push(nome); 
+                presH[nome] = false; 
+            }
+            nomeInput.value = ""; 
+            salvarMemoriaEquipe();
+        }
+
+        function removerPessoa(nome, genero, event) {
+            if(event) event.stopPropagation(); 
+            
+            if (confirm(`Apagar ${nome} da lista permanentemente?`)) {
+                if (genero === 'F') { 
+                    mulheres = mulheres.filter(n => n !== nome); 
+                    delete presM[nome];
+                } else { 
+                    homens = homens.filter(n => n !== nome); 
+                    delete presH[nome];
+                }
+                salvarMemoriaEquipe();
+            }
+        }
+
+        function toggleChip(nome, genero) {
+            if(genero === 'F') presM[nome] = !presM[nome];
+            else presH[nome] = !presH[nome];
+            atualizarTela();
+        }
+
+        function atualizarContador() {
+            const total = Object.values(presM).filter(Boolean).length + Object.values(presH).filter(Boolean).length;
+            const badge = document.getElementById('badgeSelecionados');
+            if (badge) {
+                badge.textContent = `${total} selecionado${total !== 1 ? 's' : ''}`;
+            }
+        }
+
+        function atualizarTela() {
+            const divMulheres = document.getElementById('listaMulheres');
+            divMulheres.innerHTML = '';
+            mulheres.sort().forEach(nome => {
+                const classeAtiva = presM[nome] ? ' on' : '';
+                divMulheres.innerHTML += `
+                    <div class="chip${classeAtiva}" onclick="toggleChip('${nome}', 'F')">
+                        ${nome}
+                        <div class="chip-del" onclick="removerPessoa('${nome}', 'F', event)">✕</div>
+                    </div>`;
+            });
+
+            const divHomens = document.getElementById('listaHomens');
+            divHomens.innerHTML = '';
+            homens.sort().forEach(nome => {
+                const classeAtiva = presH[nome] ? ' on' : '';
+                divHomens.innerHTML += `
+                    <div class="chip${classeAtiva}" onclick="toggleChip('${nome}', 'M')">
+                        ${nome}
+                        <div class="chip-del" onclick="removerPessoa('${nome}', 'M', event)">✕</div>
+                    </div>`;
+            });
+
+            atualizarContador();
+            montarFormularioEscala();
+        }
+
+        function montarFormularioEscala() {
+            const valoresAtuais = {};
+            posicoes.forEach(p => {
+                const el = document.getElementById(p.id);
+                if(el) valoresAtuais[p.id] = el.value;
+            });
+
+            const form = document.getElementById('formulario');
+            const todos = [...mulheres, ...homens].sort(); 
+            let html = '';
+            
+            for (let i = 0; i < posicoes.length; i += 2) {
+                html += `<div class="linha-posicoes">`;
+                
+                html += `<div class="posicao"><label>${posicoes[i].label}</label><select id="${posicoes[i].id}">`;
+                html += `<option value="">— Selecionar —</option>`;
+                todos.forEach(nome => html += `<option value="${nome}">${nome}</option>`);
+                html += `</select></div>`;
+                
+                if (posicoes[i+1]) {
+                    html += `<div class="posicao"><label>${posicoes[i+1].label}</label><select id="${posicoes[i+1].id}">`;
+                    html += `<option value="">— Selecionar —</option>`;
+                    todos.forEach(nome => html += `<option value="${nome}">${nome}</option>`);
+                    html += `</select></div>`;
+                }
+                html += `</div>`;
+            }
+            form.innerHTML = html;
+
+            posicoes.forEach(p => {
+                const el = document.getElementById(p.id);
+                if(el && valoresAtuais[p.id]) el.value = valoresAtuais[p.id];
+            });
+        }
+
+        function embaralhar(lista) {
+            let copia = [...lista];
+            for (let i = copia.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copia[i], copia[j]] = [copia[j], copia[i]];
+            }
+            return copia;
+        }
+
+        function obterDisponiveis(genero) {
+            if(genero === 'F') return mulheres.filter(nome => presM[nome]);
+            if(genero === 'M') return homens.filter(nome => presH[nome]);
+            return [];
+        }
+
+        function distribuirAutomaticamente() {
+            const usados = new Set();
+            const vazios = [];
+
+            posicoes.forEach(p => {
+                const select = document.getElementById(p.id);
+                if(select.value) usados.add(select.value);
+                else vazios.push(select);
+            });
+
+            let mulheresDisponiveis = embaralhar(obterDisponiveis('F').filter(n => !usados.has(n)));
+            let homensDisponiveis = embaralhar(obterDisponiveis('M').filter(n => !usados.has(n)));
+            
+            let generoBaseEsq = Math.random() < 0.5 ? 'F' : 'M';
+
+            for (let i = 0; i < posicoes.length; i++) {
+                const select = document.getElementById(posicoes[i].id);
+                
+                if (select.value === "") { 
+                    let linha = Math.floor(i / 2); 
+                    let coluna = i % 2; 
+                    let generoIdeal;
+                    
+                    if (coluna === 0) {
+                        generoIdeal = (linha % 2 === 0) ? generoBaseEsq : (generoBaseEsq === 'F' ? 'M' : 'F');
+                    } else {
+                        let generoIdealEsqDessaLinha = (linha % 2 === 0) ? generoBaseEsq : (generoBaseEsq === 'F' ? 'M' : 'F');
+                        generoIdeal = generoIdealEsqDessaLinha === 'F' ? 'M' : 'F';
+                    }
+                    
+                    if (generoIdeal === 'F') {
+                        if (mulheresDisponiveis.length > 0) { select.value = mulheresDisponiveis.pop(); } 
+                        else if (homensDisponiveis.length > 0) { select.value = homensDisponiveis.pop(); } 
+                    } else { 
+                        if (homensDisponiveis.length > 0) { select.value = homensDisponiveis.pop(); } 
+                        else if (mulheresDisponiveis.length > 0) { select.value = mulheresDisponiveis.pop(); } 
+                    }
+                }
+            }
+        }
+
+        function gerarImagem() {
+            const canvas = document.getElementById('meuCanvas');
+            const ctx = canvas.getContext('2d');
+            const imgFinal = document.getElementById('imagemFinal');
+            const areaResultado = document.getElementById('areaResultado');
+
+            const imgFundo = new Image();
+            imgFundo.src = 'planta.jpg'; 
+            
+            imgFundo.onload = function() {
+                canvas.width = imgFundo.width;
+                canvas.height = imgFundo.height;
+                ctx.drawImage(imgFundo, 0, 0, canvas.width, canvas.height);
+
+                let larguraImg = canvas.width;
+                let alturaImg = canvas.height;
+
+                ctx.font = 'bold ' + (larguraImg * 0.026) + 'px "Inter", Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                posicoes.forEach(pos => {
+                    const nomeEscolhido = document.getElementById(pos.id).value;
+                    
+                    if (nomeEscolhido !== "") {
+                        let x = larguraImg * pos.px;
+                        let y = alturaImg * pos.py;
+
+                        let larguraCaixa = larguraImg * 0.22; 
+                        let alturaCaixa = alturaImg * 0.055;   
+                        
+                        ctx.fillStyle = 'rgba(180, 180, 180, 0.9)'; 
+                        ctx.beginPath();
+                        ctx.roundRect ? ctx.roundRect(x - (larguraCaixa/2), y - (alturaCaixa/2), larguraCaixa, alturaCaixa, 12) : ctx.fillRect(x - (larguraCaixa/2), y - (alturaCaixa/2), larguraCaixa, alturaCaixa);
+                        ctx.fill();
+                        
+                        ctx.fillStyle = '#000000';
+                        ctx.fillText(nomeEscolhido, x, y + 2);
+                    }
+                });
+
+                imgFinal.src = canvas.toDataURL('image/jpeg', 0.9);
+                areaResultado.style.display = 'block';
+                areaResultado.scrollIntoView({ behavior: 'smooth' });
+            };
+
+            imgFundo.onerror = function() {
+                alert("Erro: O programa não encontrou a 'planta.jpg'. Lembre-se de colocar a imagem na mesma pasta do código!");
+            };
+        }
+
+        atualizarTela();
+
+    </script>
 </body>
 </html>
