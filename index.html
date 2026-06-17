@@ -432,7 +432,7 @@
                         let alturaCaixa = alturaImg * 0.060;
 
                         // Fundo branco com opacidade alta para legibilidade
-                        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                        ctx.fillStyle = 'rgba(180, 180, 180, 0.9)';
                         ctx.beginPath();
                         if (ctx.roundRect) {
                             ctx.roundRect(x - larguraCaixa/2, y - alturaCaixa/2, larguraCaixa, alturaCaixa, 10);
@@ -441,13 +441,8 @@
                         }
                         ctx.fill();
 
-                        // Borda azul
-                        ctx.strokeStyle = '#4A60FF';
-                        ctx.lineWidth = 2;
-                        ctx.stroke();
-
                         // Texto escuro
-                        ctx.fillStyle = '#2D3142';
+                        ctx.fillStyle = '#000000';
                         ctx.fillText(nomeEscolhido, x, y + 1);
                     }
                 });
