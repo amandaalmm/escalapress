@@ -13,6 +13,36 @@
     <link rel="apple-touch-icon" href="logo.png">
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        // ===================================================
+        // COLE AQUI A SUA CONFIGURAÇÃO DO FIREBASE
+        // (veja instruções ao final do arquivo)
+        // ===================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAnSTwExe-b_dZf0qtM37oLnjnxbu_qxMk",
+            authDomain: "escala-press.firebaseapp.com",
+            databaseURL: "https://escala-press-default-rtdb.firebaseio.com",
+            projectId: "escala-press",
+            storageBucket: "escala-press.firebasestorage.app"",
+            messagingSenderId: "666380215633",
+            appId: "1:666380215633:web:83153d38857987eeb41f70"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Expõe funções do Firebase globalmente para o resto do script
+        window._fbSet = (path, value) => set(ref(db, path), value);
+        window._fbListen = (path, cb) => onValue(ref(db, path), snap => cb(snap.val()));
+        window._firebaseReady = true;
+        document.dispatchEvent(new Event('firebaseReady'));
+    </script>
+
     <style>
         :root {
             --azul-primario: #4A60FF;
@@ -31,14 +61,42 @@
 
         .cartao { background: var(--fundo-cartao); padding: 20px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.04); }
 
+        /* ---- DUAS COLUNAS: cada coluna tem sua própria lista vertical ---- */
         .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .coluna-equipe h4 { margin: 0 0 10px 0; font-size: 12px; color: var(--texto-claro); text-transform: uppercase; letter-spacing: 0.5px;}
-        
-        /* Estilos das Tags (Chips) */
-        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .chip { padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; user-select: none; border: 1px solid #E5E7EB; background: #F4F7FC; color: #9095A0; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+        .coluna-equipe h4 { margin: 0 0 10px 0; font-size: 12px; color: var(--texto-claro); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Chips agora em coluna (um embaixo do outro) */
+        .chips { display: flex; flex-direction: column; gap: 6px; }
+        .chip {
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+            border: 1px solid #E5E7EB;
+            background: #F4F7FC;
+            color: #9095A0;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
         .chip.on { background: var(--azul-primario); color: #fff; border-color: var(--azul-primario); }
-        .chip-del { font-size: 10px; font-weight: bold; background: rgba(0,0,0,0.05); border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .chip-del {
+            font-size: 10px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.07);
+            border-radius: 50%;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
         .chip.on .chip-del { background: rgba(255,255,255,0.2); }
         .chip-del:hover { background: var(--vermelho-apagar); color: white; }
 
@@ -56,10 +114,15 @@
 
         .linha-posicoes { display: flex; gap: 15px; margin-bottom: 12px; }
         .posicao { flex: 1; display: flex; flex-direction: column; }
-        .posicao label { font-size: 12px; color: var(--texto-claro); margin-bottom: 5px; font-weight: 600;}
+        .posicao label { font-size: 12px; color: var(--texto-claro); margin-bottom: 5px; font-weight: 600; }
         .posicao select { padding: 12px; border: 1px solid #aaa; border-radius: 10px; background-color: #fff; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; color: var(--texto-escuro); }
 
         img { max-width: 100%; border-radius: 12px; margin-top: 15px; display: block; margin-left: auto; margin-right: auto; }
+
+        /* Indicador de sincronização */
+        #statusSync { font-size: 11px; color: var(--texto-claro); text-align: right; margin-top: 8px; }
+        #statusSync.ok { color: var(--verde-sucesso); }
+        #statusSync.erro { color: var(--vermelho-apagar); }
     </style>
 </head>
 <body>
@@ -84,11 +147,12 @@
         <div class="add-pessoa-container">
             <input type="text" id="novoNome" placeholder="Novo nome...">
             <select id="novoGenero">
-                <option value="F">M</option>
-                <option value="M">H</option>
+                <option value="F">Mulher</option>
+                <option value="M">Homem</option>
             </select>
             <button class="btn-add" onclick="adicionarPessoa()">+</button>
         </div>
+        <div id="statusSync">⏳ Conectando...</div>
     </div>
 
     <div class="cartao">
@@ -113,7 +177,7 @@
         let mulheres = JSON.parse(localStorage.getItem('listaMulheres')) || mulheresPadrao;
         let homens = JSON.parse(localStorage.getItem('listaHomens')) || homensPadrao;
 
-        // Controle de Presença (Todo mundo começa falso/desmarcado)
+        // Presença fica apenas local (não faz sentido sincronizar quem está presente)
         let presM = {}, presH = {};
         mulheres.forEach(n => presM[n] = false);
         homens.forEach(n => presH[n] = false);
@@ -129,11 +193,52 @@
             { id: 'pos8', label: 'Dir 4', px: 0.75, py: 0.87 }
         ];
 
-        function salvarMemoriaEquipe() {
-            localStorage.setItem('listaMulheres', JSON.stringify(mulheres));
-            localStorage.setItem('listaHomens', JSON.stringify(homens));
-            atualizarTela();
+        // ---- FIREBASE: sincronizar lista de pessoas ----
+        function iniciarFirebase() {
+            const status = document.getElementById('statusSync');
+
+            // Escuta mudanças na lista compartilhada
+            window._fbListen('equipe', (dados) => {
+                if (dados) {
+                    const novasMulheres = dados.mulheres || mulheresPadrao;
+                    const novosHomens = dados.homens || homensPadrao;
+
+                    // Mantém presença dos já conhecidos, adiciona novos como false
+                    novasMulheres.forEach(n => { if (presM[n] === undefined) presM[n] = false; });
+                    novosHomens.forEach(n => { if (presH[n] === undefined) presH[n] = false; });
+
+                    mulheres = novasMulheres;
+                    homens = novosHomens;
+                }
+                atualizarTela();
+                status.textContent = '🟢 Sincronizado';
+                status.className = 'ok';
+            });
         }
+
+        function salvarEquipeNuvem() {
+            if (!window._firebaseReady) {
+                // fallback: só local
+                localStorage.setItem('listaMulheres', JSON.stringify(mulheres));
+                localStorage.setItem('listaHomens', JSON.stringify(homens));
+                return;
+            }
+            const status = document.getElementById('statusSync');
+            status.textContent = '⏫ Salvando...';
+            window._fbSet('equipe', { mulheres, homens })
+                .then(() => { status.textContent = '🟢 Sincronizado'; status.className = 'ok'; })
+                .catch(() => { status.textContent = '🔴 Erro ao salvar'; status.className = 'erro'; });
+        }
+
+        // Tenta iniciar Firebase quando estiver pronto
+        document.addEventListener('firebaseReady', iniciarFirebase);
+        // Se Firebase não carregar em 3s, usa localStorage
+        setTimeout(() => {
+            if (!window._firebaseReady) {
+                document.getElementById('statusSync').textContent = '⚠️ Sem nuvem (modo local)';
+                atualizarTela();
+            }
+        }, 3000);
 
         function adicionarPessoa() {
             const nomeInput = document.getElementById('novoNome');
@@ -142,19 +247,19 @@
             if (nome === "") return;
             
             if (genero === 'F') { 
-                if(!mulheres.includes(nome)) mulheres.push(nome); 
+                if (!mulheres.includes(nome)) mulheres.push(nome); 
                 presM[nome] = false; 
             } else { 
-                if(!homens.includes(nome)) homens.push(nome); 
+                if (!homens.includes(nome)) homens.push(nome); 
                 presH[nome] = false; 
             }
             nomeInput.value = ""; 
-            salvarMemoriaEquipe();
+            salvarEquipeNuvem();
+            atualizarTela();
         }
 
         function removerPessoa(nome, genero, event) {
-            if(event) event.stopPropagation(); 
-            
+            if (event) event.stopPropagation(); 
             if (confirm(`Apagar ${nome} da lista permanentemente?`)) {
                 if (genero === 'F') { 
                     mulheres = mulheres.filter(n => n !== nome); 
@@ -163,12 +268,13 @@
                     homens = homens.filter(n => n !== nome); 
                     delete presH[nome];
                 }
-                salvarMemoriaEquipe();
+                salvarEquipeNuvem();
+                atualizarTela();
             }
         }
 
         function toggleChip(nome, genero) {
-            if(genero === 'F') presM[nome] = !presM[nome];
+            if (genero === 'F') presM[nome] = !presM[nome];
             else presH[nome] = !presH[nome];
             atualizarTela();
         }
@@ -176,9 +282,7 @@
         function atualizarContador() {
             const total = Object.values(presM).filter(Boolean).length + Object.values(presH).filter(Boolean).length;
             const badge = document.getElementById('badgeSelecionados');
-            if (badge) {
-                badge.textContent = `${total} selecionado${total !== 1 ? 's' : ''}`;
-            }
+            if (badge) badge.textContent = `${total} selecionado${total !== 1 ? 's' : ''}`;
         }
 
         function atualizarTela() {
@@ -188,7 +292,7 @@
                 const classeAtiva = presM[nome] ? ' on' : '';
                 divMulheres.innerHTML += `
                     <div class="chip${classeAtiva}" onclick="toggleChip('${nome}', 'F')">
-                        ${nome}
+                        <span>${nome}</span>
                         <div class="chip-del" onclick="removerPessoa('${nome}', 'F', event)">✕</div>
                     </div>`;
             });
@@ -199,7 +303,7 @@
                 const classeAtiva = presH[nome] ? ' on' : '';
                 divHomens.innerHTML += `
                     <div class="chip${classeAtiva}" onclick="toggleChip('${nome}', 'M')">
-                        ${nome}
+                        <span>${nome}</span>
                         <div class="chip-del" onclick="removerPessoa('${nome}', 'M', event)">✕</div>
                     </div>`;
             });
@@ -212,7 +316,7 @@
             const valoresAtuais = {};
             posicoes.forEach(p => {
                 const el = document.getElementById(p.id);
-                if(el) valoresAtuais[p.id] = el.value;
+                if (el) valoresAtuais[p.id] = el.value;
             });
 
             const form = document.getElementById('formulario');
@@ -221,7 +325,6 @@
             
             for (let i = 0; i < posicoes.length; i += 2) {
                 html += `<div class="linha-posicoes">`;
-                
                 html += `<div class="posicao"><label>${posicoes[i].label}</label><select id="${posicoes[i].id}">`;
                 html += `<option value="">— Selecionar —</option>`;
                 todos.forEach(nome => html += `<option value="${nome}">${nome}</option>`);
@@ -239,7 +342,7 @@
 
             posicoes.forEach(p => {
                 const el = document.getElementById(p.id);
-                if(el && valoresAtuais[p.id]) el.value = valoresAtuais[p.id];
+                if (el && valoresAtuais[p.id]) el.value = valoresAtuais[p.id];
             });
         }
 
@@ -253,32 +356,27 @@
         }
 
         function obterDisponiveis(genero) {
-            if(genero === 'F') return mulheres.filter(nome => presM[nome]);
-            if(genero === 'M') return homens.filter(nome => presH[nome]);
+            if (genero === 'F') return mulheres.filter(nome => presM[nome]);
+            if (genero === 'M') return homens.filter(nome => presH[nome]);
             return [];
         }
 
         function distribuirAutomaticamente() {
             const usados = new Set();
-            const vazios = [];
-
             posicoes.forEach(p => {
                 const select = document.getElementById(p.id);
-                if(select.value) usados.add(select.value);
-                else vazios.push(select);
+                if (select.value) usados.add(select.value);
             });
 
             let mulheresDisponiveis = embaralhar(obterDisponiveis('F').filter(n => !usados.has(n)));
             let homensDisponiveis = embaralhar(obterDisponiveis('M').filter(n => !usados.has(n)));
-            
             let generoBaseEsq = Math.random() < 0.5 ? 'F' : 'M';
 
             for (let i = 0; i < posicoes.length; i++) {
                 const select = document.getElementById(posicoes[i].id);
-                
                 if (select.value === "") { 
-                    let linha = Math.floor(i / 2); 
-                    let coluna = i % 2; 
+                    let linha = Math.floor(i / 2);
+                    let coluna = i % 2;
                     let generoIdeal;
                     
                     if (coluna === 0) {
@@ -289,11 +387,11 @@
                     }
                     
                     if (generoIdeal === 'F') {
-                        if (mulheresDisponiveis.length > 0) { select.value = mulheresDisponiveis.pop(); } 
-                        else if (homensDisponiveis.length > 0) { select.value = homensDisponiveis.pop(); } 
+                        if (mulheresDisponiveis.length > 0) select.value = mulheresDisponiveis.pop();
+                        else if (homensDisponiveis.length > 0) select.value = homensDisponiveis.pop();
                     } else { 
-                        if (homensDisponiveis.length > 0) { select.value = homensDisponiveis.pop(); } 
-                        else if (mulheresDisponiveis.length > 0) { select.value = mulheresDisponiveis.pop(); } 
+                        if (homensDisponiveis.length > 0) select.value = homensDisponiveis.pop();
+                        else if (mulheresDisponiveis.length > 0) select.value = mulheresDisponiveis.pop();
                     }
                 }
             }
@@ -316,7 +414,9 @@
                 let larguraImg = canvas.width;
                 let alturaImg = canvas.height;
 
-                ctx.font = 'bold ' + (larguraImg * 0.026) + 'px "Inter", Arial, sans-serif';
+                // FONTE MAIOR: era 0.026, agora 0.040 (~54% maior)
+                const tamanhoFonte = Math.round(larguraImg * 0.040);
+                ctx.font = `bold ${tamanhoFonte}px "Inter", Arial, sans-serif`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
 
@@ -327,16 +427,28 @@
                         let x = larguraImg * pos.px;
                         let y = alturaImg * pos.py;
 
-                        let larguraCaixa = larguraImg * 0.22; 
-                        let alturaCaixa = alturaImg * 0.055;   
-                        
-                        ctx.fillStyle = 'rgba(180, 180, 180, 0.9)'; 
+                        // Caixa um pouco maior para acomodar fonte maior
+                        let larguraCaixa = larguraImg * 0.30;
+                        let alturaCaixa = alturaImg * 0.060;
+
+                        // Fundo branco com opacidade alta para legibilidade
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
                         ctx.beginPath();
-                        ctx.roundRect ? ctx.roundRect(x - (larguraCaixa/2), y - (alturaCaixa/2), larguraCaixa, alturaCaixa, 12) : ctx.fillRect(x - (larguraCaixa/2), y - (alturaCaixa/2), larguraCaixa, alturaCaixa);
+                        if (ctx.roundRect) {
+                            ctx.roundRect(x - larguraCaixa/2, y - alturaCaixa/2, larguraCaixa, alturaCaixa, 10);
+                        } else {
+                            ctx.rect(x - larguraCaixa/2, y - alturaCaixa/2, larguraCaixa, alturaCaixa);
+                        }
                         ctx.fill();
-                        
-                        ctx.fillStyle = '#000000';
-                        ctx.fillText(nomeEscolhido, x, y + 2);
+
+                        // Borda azul
+                        ctx.strokeStyle = '#4A60FF';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+
+                        // Texto escuro
+                        ctx.fillStyle = '#2D3142';
+                        ctx.fillText(nomeEscolhido, x, y + 1);
                     }
                 });
 
@@ -350,8 +462,11 @@
             };
         }
 
+        // Inicia em modo local; Firebase vai sobrescrever quando conectar
         atualizarTela();
-
     </script>
 </body>
 </html>
+
+
+-->
